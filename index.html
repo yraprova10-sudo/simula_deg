@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apostila Interativa - Simulado Bloco 09 | YR Aprova</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #004080;
+      --secondary: #ff6b00;
+      --accent: #28a745;
+      --danger: #dc3545;
+      --light: #f8f9fa;
+      --dark: #343a40;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(to bottom, #f9f9f9, #e6f2ff);
+      min-height: 100vh;
+    }
+    
+    header {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(to right, var(--primary), #0066cc);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+    
+    .logo-text {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: white;
+    }
+    
+    .logo-subtitle {
+      font-size: 1rem;
+      font-weight: normal;
+      margin-top: 5px;
+      color: rgba(255,255,255,0.9);
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+      margin: 15px 0 5px;
+      color: white;
+    }
+    
+    h2 {
+      font-size: 1.2rem;
+      font-weight: normal;
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+    
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    
+    .email-capture {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    
+    .email-capture h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .email-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    
+    .email-form input {
+      flex: 1;
+      min-width: 250px;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    
+    .email-form button {
+      padding: 12px 25px;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    
+    .email-form button:hover {
+      background: #e55f00;
+    }
+    
+    .questao {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    
+    .questao-numero {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: var(--primary);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .enunciado {
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+    
+    .alternativas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .alternativa {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .alternativa:hover {
+      background: #f5f5f5;
+      border-color: #ccc;
+    }
+    
+    .alternativa input {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    
+    .comentario {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 5px;
+      display: none;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .correta {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      color: #155724;
+    }
+    
+    .errada {
+      background: #f8d7da;
+      border-left: 4px solid #dc3545;
+      color: #721c24;
+    }
+    
+    .nao-respondida {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      color: #856404;
+    }
+    
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .config {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    .config:hover {
+      background: #e55f00;
+    }
+    
+    .corrigir {
+      background: var(--accent);
+      color: white;
+    }
+    
+    .corrigir:hover {
+      background: #218838;
+    }
+    
+    .resetar {
+      background: var(--danger);
+      color: white;
+    }
+    
+    .resetar:hover {
+      background: #bd2130;
+    }
+    
+    .imprimir {
+      background: #17a2b8;
+      color: white;
+    }
+    
+    .imprimir:hover {
+      background: #138496;
+    }
+    
+    .comprar {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px auto;
+      transition: background 0.3s;
+    }
+    
+    .comprar:hover {
+      background: #00264d;
+    }
+    
+    .comprar-container {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    
+    .comprar-texto {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+      color: var(--dark);
+      font-weight: 500;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--primary);
+      color: white;
+      margin-top: 40px;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      min-width: 150px;
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+    
+    /* Impressão */
+    @media print {
+      header, .botoes, .email-capture, .comprar-container, footer {
+        display: none;
+      }
+      
+      body {
+        background: white;
+      }
+      
+      main {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      
+      .questao {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+      
+      .comentario {
+        display: block !important;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .logo-text {
+        font-size: 1.8rem;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .email-form {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+      
+      .email-form input {
+        width: 100%;
+      }
+      
+      .botoes {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <div>
+        <div class="logo-text">YR APROVA</div>
+        <div class="logo-subtitle">- Seu sucesso é questão de preparo -</div>
+      </div>
+    </div>
+    <h1>CNU 2 BLOCO 09 - Simulado - Nível Médio - FGV</h1>
+    <h2>10 questões com gabarito e correção automática</h2>
+  </header>
+
+  <main>
+
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Questões</div>
+      </div>
+      
+      <div class="stat-item">
+        <div class="stat-number">FGV</div>
+        <div class="stat-label">Banca Examinadora</div>
+      </div>
+    </div>
+
+    <div id="conteudo"></div>
+
+    <div class="botoes">
+      <button class="corrigir" onclick="corrigirTudo()">
+        <i class="fas fa-check-circle"></i> Corrigir Tudo
+      </button>
+      <button class="resetar" onclick="resetar()">
+        <i class="fas fa-redo"></i> Reiniciar
+      </button>
+    </div>
+
+    <div class="comprar-container">
+      <div class="comprar-texto">Quer acessar mais simulados como este?</div>
+      <a href="https://exemplo.com/comprar-simulado" class="comprar">
+        <i class="fas fa-shopping-cart"></i> Adquira seu Simulado Completo
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 YR Aprova - Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const QUESTOES = [
+    {
+      materia: "Lingua Portuguesa",
+      enunciado: "Qual das alternativas apresenta um exemplo de metonímia?",
+      alternativas: [
+        "A) Seus olhos são estrelas brilhantes.",
+        "B) Comprei um Picasso naquela galeria.",
+        "C) O vento sussurrava segredos nas árvores.",
+        "D) O tempo é um rio que flui incessantemente.",
+        "E) Sua voz era mel para meus ouvidos."
+      ],
+      correta: 1,
+      comentario: "A alternativa B apresenta metonímia, figura de linguagem que substitui um termo por outro com o qual tem relação de contiguidade. 'Picasso' é usado para referir-se a uma obra do artista, não ao artista em si."
+    },
+    {
+      materia: "Lingua Portuguesa",
+      enunciado: "Assinale a alternativa que preenche corretamente as lacunas: __ noite, __ hora e __ vez",
+      alternativas: [
+        "A) a, a, a",
+        "B) à, à, à",
+        "C) a, à, à",
+        "D) à, a, a",
+        "E) a, a, à"
+      ],
+      correta: 2,
+      comentario: "A alternativa correta é a C: 'à noite' (crase pela regência de 'chegar' ou 'ocorrer'), 'à hora' (crase pela regência de 'chegar' ou combinada com artigo), 'à vez' (combinação de preposição com artigo)."
+    },
+    {             
+      materia: "Noções de Direito",
+      enunciado: "De acordo với a Constituição Federal de 1988, a saúde é um direito:",
+      alternativas: [
+        "A) De todos e dever do Estado, garantido mediante políticas sociais e econômicas.",
+        "B) Exclusivo dos contribuintes da previdência social.",
+        "C) Restrito aos cidadãos brasileiros natos.",
+        "D) Garantido apenas através de planos de saúde privados.",
+        "E) De caráter não fundamental, podendo ser suspenso em situações de crise."
+      ],
+      correta: 0,
+      comentario: "Conforme o art. 6º e 196 da CF/88, a saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos."
+    },
+    {
+      materia: "Noções de Direito",
+      enunciado: "Segundo a Lei de Introdução às Normas do Direito Brasileiro, a ignorância da lei:",
+      alternativas: [
+        "A) Não impede sua aplicação, mas pode atenuar a pena.",
+        "B) É justificativa válida para o seu descumprimento.",
+        "C) Não impede sua aplicação, mas pode isentar de multa.",
+        "D) Não impede sua aplicação, mas pode excluir a culpabilidade.",
+        "E) Não escusa ninguém de seu cumprimento."
+      ],
+      correta: 4,
+      comentario: "De acordo com o art. 3º da LINDB, ninguém se escusa de cumprir a lei, alegando que não a conhece. Este é um princípio fundamental do Direito."
+    },
+    {
+      materia: "Matemática",
+      enunciado: "Um investimento de R$ 5.000,00 foi aplicado a juros compostos de 2% ao mês. Qual será o montante após 3 meses?",
+      alternativas: [
+        "A) R$ 5.306,04",
+        "B) R$ 5.300,00",
+        "C) R$ 5.600,00",
+        "D) R$ 5.212,16",
+        "E) R$ 5.412,16"
+      ],
+      correta: 0,
+      comentario: "A fórmula do montante a juros compostos é M = C × (1 + i)^t. Assim, M = 5000 × (1 + 0,02)^3 = 5000 × 1,061208 = R$ 5.306,04."
+    },
+    {
+      materia: "Matemática",
+      enunciado: "Em uma progressão aritmética, o primeiro termo é 5 e a razão é 3. Qual é a soma dos 10 primeiros termos?",
+      alternativas: [
+        "A) 155",
+        "B) 185",
+        "C) 200",
+        "D) 215",
+        "E) 230"
+      ],
+      correta: 1,
+      comentario: "Fórmula da soma dos termos da PA: S = (a₁ + aₙ) × n / 2. O décimo termo é a₁₀ = 5 + (10-1)×3 = 5 + 27 = 32. Assim, S = (5 + 32) × 10 / 2 = 37 × 5 = 185."
+    },
+    {
+      materia: "Realidade Brasileira",
+      enunciado: "O período conhecido como 'Milagre Econômico Brasileiro' ocorreu principalmente:",
+      alternativas: [
+        "A) Durante a década de 1950, no governo Vargas.",
+        "B) No final da década de 1960 e início da década de 1970, no regime militar.",
+        "C) No Plano Real, durante o governo Itamar Franco.",
+        "D) No início da década de 1980, durante o governo Figueiredo.",
+        "E) Durante o governo JK, com a construção de Brasília."
+      ],
+      correta: 1,
+      comentario: "O 'Milagre Econômico' ocorreu entre 1968 e 1973, durante o regime militar, caracterizado por altas taxas de crescimento econômico, mas também por aumento da dívida externa e concentração de renda."
+    },
+    {
+      materia: "Realidade Brasileira",
+      enunciado: "Qual das seguintes características melhor descreve o processo de urbanização no Brasil?",
+      alternativas: [
+        "A) Foi lento e gradual desde o período colonial.",
+        "B) Ocorreu principalmente a partir da década de 1950, com intenso êxodo rural.",
+        "C) Teve como principal motor a industrialização na região Nordeste.",
+        "D) Resultou em melhor distribuição populacional entre as regiões.",
+        "E) Promoveu desenvolvimento equilibrado entre metrópoles e interior."
+      ],
+      correta: 1,
+      comentario: "A urbanização brasileira acelerou-se a partir da década de 1950, impulsionada pela industrialização concentrada nas regiões Sudeste e Sul, gerando intenso êxodo rural and crescimento desordenado das cidades."
+    },
+    {
+      materia: "Regulação e Agências Reguladoras",
+      enunciado: "As agências reguladoras no Brasil foram criadas principalmente:",
+      alternativas: [
+        "A) Durante o Estado Novo, para controle dos setores estratégicos.",
+        "B) No período imperial, para regular o comércio de café.",
+        "C) No processo de privatizações na década de 1990, para regular serviços públicos.",
+        "D) Na Constituição de 1988, para fiscalizar os serviços sociais.",
+        "E) No governo Lula, para supervisionar programas sociais."
+      ],
+      correta: 2,
+      comentario: "As agências reguladoras foram criadas principalmente durante as privatizações e reformas do Estado na década de 1990, com o objetivo de regular e fiscalizar serviços públicos delegados à iniciativa privada."
+    },
+    {
+      materia: "Regulação e Agências Reguladoras",
+      enunciado: "Qual das seguintes é uma competência típica das agências reguladoras?",
+      alternativas: [
+        "A) Elaborar leis para o setor regulado.",
+        "B) Exercer função jurisdicional, julgando litígios.",
+        "C) Fiscalizar e editar normas técnicas para o setor.",
+        "D) Definir políticas macroeconômicas para o país.",
+        "E) Representar diplomaticamente o Brasil no exterior."
+      ],
+      correta: 2,
+      comentario: "As agências reguladoras têm como competências típicas: fiscalizar, normatizar (editar normas técnicas) e regular os setores sob sua jurisdição, dentro dos limites estabelecidos em lei."
+    }
+  ];
+
+    function carregarQuestoes(){
+      let html = "";
+      QUESTOES.forEach((q, i) => {
+        html += `<div class='questao'>
+          <div class='questao-numero'>${i+1}</div>
+          <p class='enunciado'>${q.enunciado}</p>
+          <div class='alternativas'>`;
+        
+        q.alternativas.forEach((alt, j) => {
+          html += `<label class='alternativa'>
+            <input type='radio' name='q${i}' value='${j}'> 
+            <span>${alt}</span>
+          </label>`;
+        });
+        
+        html += `<p id='comentario${i}' class='comentario'></p>`;
+        html += `</div></div>`;
+      });
+      document.getElementById("conteudo").innerHTML = html;
+    }
+
+    function corrigirTudo(){
+      let acertos = 0;
+      QUESTOES.forEach((q, i) => {
+        let selecionada = document.querySelector(`input[name=q${i}]:checked`);
+        let comentario = document.getElementById(`comentario${i}`);
+        
+        if(!selecionada){
+          comentario.style.display = "block";
+          comentario.className = "comentario nao-respondida";
+          comentario.innerHTML = `<i class="fas fa-exclamation-circle"></i> Questão não respondida.`;
+          return;
+        }
+        
+        let valor = parseInt(selecionada.value);
+        if(valor === q.correta){
+          comentario.style.display = "block";
+          comentario.className = "comentario correta";
+          comentario.innerHTML = `<i class="fas fa-check-circle"></i> <strong>Resposta correta!</strong><br>${q.comentario}`;
+          acertos++;
+        } else {
+          comentario.style.display = "block";
+          comentario.className = "comentario errada";
+          comentario.innerHTML = `<i class="fas fa-times-circle"></i> <strong>Resposta incorreta.</strong><br>
+            <strong>Gabarito:</strong> ${q.alternativas[q.correta]}<br>${q.comentario}`;
+        }
+      });
+      
+      if (acertos === QUESTOES.length) {
+        setTimeout(() => {
+          alert(`Parabéns! Você acertou todas as ${QUESTOES.length} questões!`);
+        }, 300);
+      } else {
+        setTimeout(() => {
+          alert(`Você acertou ${acertos} de ${QUESTOES.length} questões.`);
+        }, 300);
+      }
+    }
+
+    function resetar(){
+      if(confirm("Deseja reiniciar o simulado? Todas as suas respostas serão apagadas.")){
+        carregarQuestoes();
+      }
+    }
+
+    function configurar(){
+      let novoTitulo = prompt("Digite o título/tema da apostila:", document.querySelector("h1").innerText);
+      if(novoTitulo){
+        document.querySelector("h1").innerText = novoTitulo;
+      }
+    }
+
+    async function capturarEmail(){
+      const email = document.getElementById("email").value;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailRegex.test(email)) {
+        alert("Por favor, insira um email válido.");
+        return;
+      }
+
+      try {
+        const response = await fetch("https://api.brevo.com/v3/contacts", {
+          method: "POST",
+          headers: {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "api-key": "xsmtpsib-dceb6b9af812b29f1586ac957e2e5278a42e1a61fa9781a7070578e1c8d5daf6-9UBqJnkZ6KjEAdVv"  // 🔑 substitua pela sua chave da Brevo
+          },
+          body: JSON.stringify({
+            email: email,
+            listIds: [3], // 🔹 substitua pelo ID real da lista na Brevo
+            updateEnabled: true
+          })
+        });
+
+        if(response.ok){
+          alert(`Obrigado! Email ${email} cadastrado com sucesso. Em breve você receberá nossos materiais!`);
+          document.getElementById("email").value = "";
+        } else {
+          const errorData = await response.json();
+          console.error(errorData);
+          alert("Houve um erro ao cadastrar. Tente novamente mais tarde.");
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Erro de conexão. Tente novamente.");
+      }
+    }
+
+    // Inicializar o simulado
+    document.addEventListener('DOMContentLoaded', function() {
+      carregarQuestoes();
+    });
+  </script>
+</body>
+</html>
